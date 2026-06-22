@@ -1,0 +1,258 @@
+{
+  "_comment": "Weekly workout split. Keyed by weekday name. Local GIF only. Bahasa Indonesia.",
+  "Monday": {
+    "focus": "Push",
+    "muscles": "Dada · Bahu · Trisep",
+    "rest": false,
+    "exercises": [
+      {
+        "name": "Chest Press Machine",
+        "gif": "/assets/gifs/chest-press-machine.gif",
+        "sets": "3 × 8–12",
+        "restTime": "90s",
+        "tempo": "3–1–1",
+        "cue": "Dada dibusungkan, tekan penuh tanpa mengunci siku"
+      },
+      {
+        "name": "Incline Chest Press Machine",
+        "gif": "/assets/gifs/incline-chest-press.gif",
+        "sets": "3 × 8–12",
+        "restTime": "90s",
+        "tempo": "3–1–1",
+        "cue": "Fokus dada atas, jangan dorong dari bahu"
+      },
+      {
+        "name": "Pec Fly Machine",
+        "gif": "/assets/gifs/pec-fly-machine.gif",
+        "sets": "3 × 10–12",
+        "restTime": "75s",
+        "tempo": "2–1–2",
+        "cue": "Rapatkan dada, tahan 1 detik di tengah"
+      },
+      {
+        "name": "Shoulder Press Machine",
+        "gif": "/assets/gifs/shoulder-press-machine.gif",
+        "sets": "3 × 8–12",
+        "restTime": "90s",
+        "tempo": "2–1–1",
+        "cue": "Core kencang, jangan melengkungkan pinggang"
+      },
+      {
+        "name": "Lateral Raise Machine",
+        "gif": "/assets/gifs/lateral-raise-machine.gif",
+        "sets": "3 × 12–15",
+        "restTime": "60s",
+        "tempo": "2–0–2",
+        "cue": "Angkat siku, jangan mengayun"
+      },
+      {
+        "name": "Triceps Pushdown (Cable)",
+        "gif": "/assets/gifs/triceps-pushdown.gif",
+        "sets": "3 × 10–12",
+        "restTime": "60s",
+        "tempo": "2–0–1",
+        "cue": "Siku menempel badan, luruskan penuh"
+      }
+    ]
+  },
+  "Tuesday": {
+    "focus": "Pull",
+    "muscles": "Punggung · Rear Delt · Bisep",
+    "rest": false,
+    "exercises": [
+      {
+        "name": "Lat Pulldown",
+        "gif": "/assets/gifs/lat-pulldown.gif",
+        "sets": "3 × 8–12",
+        "restTime": "90s",
+        "tempo": "3–1–1",
+        "cue": "Tarik siku ke bawah, dada dibuka"
+      },
+      {
+        "name": "Seated Row Machine",
+        "gif": "/assets/gifs/seated-row-machine.gif",
+        "sets": "3 × 8–12",
+        "restTime": "90s",
+        "tempo": "2–1–1",
+        "cue": "Remas tulang belikat di akhir gerakan"
+      },
+      {
+        "name": "Low Row Machine",
+        "gif": "/assets/gifs/low-row-machine.gif",
+        "sets": "3 × 10–12",
+        "restTime": "75s",
+        "tempo": "2–1–1",
+        "cue": "Tarik ke perut bawah, kontrol negatif"
+      },
+      {
+        "name": "Rear Delt Machine",
+        "gif": "/assets/gifs/rear-delt-machine.gif",
+        "sets": "3 × 12–15",
+        "restTime": "60s",
+        "tempo": "2–1–2",
+        "cue": "Fokus bahu belakang, jangan pakai momentum"
+      },
+      {
+        "name": "Cambered Bar Curl",
+        "gif": "/assets/gifs/cambered-bar-curl.gif",
+        "sets": "3 × 10–12",
+        "restTime": "60s",
+        "tempo": "2–0–2",
+        "cue": "Siku diam, kontraksi penuh di atas"
+      }
+    ]
+  },
+  "Wednesday": {
+    "focus": "Legs",
+    "muscles": "Paha Depan · Paha Belakang · Betis",
+    "rest": false,
+    "exercises": [
+      {
+        "name": "Leg Press",
+        "gif": "/assets/gifs/leg-press.gif",
+        "sets": "3 × 10–12",
+        "restTime": "90s",
+        "tempo": "2–1–1",
+        "cue": "Jangan kunci lutut di atas"
+      },
+      {
+        "name": "Smith Machine Squat",
+        "gif": "/assets/gifs/smith-machine-squat.gif",
+        "sets": "3 × 8–10",
+        "restTime": "120s",
+        "tempo": "3–1–1",
+        "cue": "Turun dalam, dorong dari tumit"
+      },
+      {
+        "name": "Leg Extension",
+        "gif": "/assets/gifs/leg-extension.gif",
+        "sets": "3 × 12–15",
+        "restTime": "60s",
+        "tempo": "2–1–2",
+        "cue": "Kunci paha di atas, kontrol turun"
+      },
+      {
+        "name": "Leg Curl",
+        "gif": "/assets/gifs/leg-curl.gif",
+        "sets": "3 × 10–12",
+        "restTime": "60s",
+        "tempo": "2–1–2",
+        "cue": "Tekan hamstring, jangan terburu-buru"
+      },
+      {
+        "name": "Standing Calf Raise",
+        "gif": "/assets/gifs/standing-calf-raise.gif",
+        "sets": "3 × 15–20",
+        "restTime": "60s",
+        "tempo": "2–1–2",
+        "cue": "Full stretch dan tahan di atas"
+      }
+    ]
+  },
+  "Thursday": {
+    "focus": "Rest",
+    "muscles": "Recovery",
+    "rest": true,
+    "exercises": []
+  },
+  "Friday": {
+    "focus": "Upper",
+    "muscles": "Dada · Punggung",
+    "rest": false,
+    "exercises": [
+      {
+        "name": "Chest Press Machine",
+        "gif": "/assets/gifs/chest-press-machine.gif",
+        "sets": "3 × 8–12",
+        "restTime": "90s",
+        "tempo": "3–1–1",
+        "cue": "Tekan stabil, kontrol penuh"
+      },
+      {
+        "name": "Incline Chest Press Machine",
+        "gif": "/assets/gifs/incline-chest-press.gif",
+        "sets": "3 × 8–12",
+        "restTime": "90s",
+        "tempo": "3–1–1",
+        "cue": "Fokus dada atas"
+      },
+      {
+        "name": "Lat Pulldown",
+        "gif": "/assets/gifs/lat-pulldown.gif",
+        "sets": "3 × 8–12",
+        "restTime": "90s",
+        "tempo": "3–1–1",
+        "cue": "Tarik dengan punggung, bukan lengan"
+      },
+      {
+        "name": "Seated Row Machine",
+        "gif": "/assets/gifs/seated-row-machine.gif",
+        "sets": "3 × 8–12",
+        "restTime": "90s",
+        "tempo": "2–1–1",
+        "cue": "Remas punggung tengah"
+      },
+      {
+        "name": "Pec Fly Machine",
+        "gif": "/assets/gifs/pec-fly-machine.gif",
+        "sets": "3 × 10–12",
+        "restTime": "75s",
+        "tempo": "2–1–2",
+        "cue": "Kontraksi dada maksimal"
+      }
+    ]
+  },
+  "Saturday": {
+    "focus": "Lower + Core",
+    "muscles": "Kaki · Core",
+    "rest": false,
+    "exercises": [
+      {
+        "name": "Smith Machine Squat",
+        "gif": "/assets/gifs/smith-machine-squat.gif",
+        "sets": "3 × 8–10",
+        "restTime": "120s",
+        "tempo": "3–1–1",
+        "cue": "Stabil dan dalam"
+      },
+      {
+        "name": "Romanian Deadlift",
+        "gif": "/assets/gifs/romanian-deadlift.gif",
+        "sets": "3 × 8–12",
+        "restTime": "120s",
+        "tempo": "3–1–1",
+        "cue": "Dorong pinggul ke belakang"
+      },
+      {
+        "name": "Leg Curl",
+        "gif": "/assets/gifs/leg-curl.gif",
+        "sets": "3 × 10–12",
+        "restTime": "60s",
+        "tempo": "2–1–2",
+        "cue": "Kontrol penuh"
+      },
+      {
+        "name": "Standing Calf Raise",
+        "gif": "/assets/gifs/standing-calf-raise.gif",
+        "sets": "3 × 15–20",
+        "restTime": "60s",
+        "tempo": "2–1–2",
+        "cue": "Pause di atas"
+      },
+      {
+        "name": "Plank",
+        "gif": "/assets/gifs/plank.gif",
+        "sets": "3 × 30–60 detik",
+        "restTime": "60s",
+        "tempo": "Isometrik",
+        "cue": "Perut kencang, badan lurus"
+      }
+    ]
+  },
+  "Sunday": {
+    "focus": "Rest",
+    "muscles": "Recovery",
+    "rest": true,
+    "exercises": []
+  }
+}

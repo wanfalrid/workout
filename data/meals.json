@@ -1,0 +1,40 @@
+{
+  "_comment": "Daily Ramadan meal plan (fed evening training, after Buka). Edit foods/grams freely. 'protein' is grams. The app sums all meal protein and compares to 'proteinTarget'. 'creatine.taken' is just the default; daily checklist state is tracked separately in localStorage.",
+
+  "proteinTarget": 150,
+
+  "meals": [
+    {
+      "time": "04:00",
+      "name": "Sahur (pre-dawn)",
+      "foods": ["Oats with milk", "3 whole eggs", "Greek yogurt", "Banana"],
+      "protein": 45,
+      "whey": "1 scoop (24g)",
+      "creatine": { "taken": false, "grams": 0 }
+    },
+    {
+      "time": "18:00",
+      "name": "Buka / Iftar (break fast)",
+      "foods": ["Dates", "Grilled chicken breast", "White rice", "Vegetables"],
+      "protein": 50,
+      "whey": "—",
+      "creatine": { "taken": true, "grams": 5 }
+    },
+    {
+      "time": "20:00",
+      "name": "Pre-Training Snack",
+      "foods": ["Rice cakes", "Honey", "Black coffee"],
+      "protein": 5,
+      "whey": "—",
+      "creatine": { "taken": false, "grams": 0 }
+    },
+    {
+      "time": "21:30",
+      "name": "Post-Workout Meal",
+      "foods": ["Lean beef / salmon", "Potatoes", "Greek yogurt"],
+      "protein": 50,
+      "whey": "1 scoop (24g)",
+      "creatine": { "taken": false, "grams": 0 }
+    }
+  ]
+}
