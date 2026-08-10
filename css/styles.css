@@ -125,6 +125,43 @@ body {
 }
 .check-row input:checked + span { color: var(--text-dim); text-decoration: line-through; }
 
+/* ============ DAY PILLS FILTER ============ */
+.workout-header {
+  margin-bottom: 14px;
+}
+.day-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+  margin-top: 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.day-pills::-webkit-scrollbar { display: none; }
+.day-pill {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  min-height: 40px;
+}
+.day-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.day-pill.is-today-pill {
+  border-color: var(--accent);
+}
+
 /* ============ WEEK LIST (Workout tab) ============ */
 .week-list { display: flex; flex-direction: column; gap: 12px; }
 

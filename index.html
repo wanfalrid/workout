@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 </head>
 <body>
   <!-- Header aplikasi: judul tab + tanggal hari ini -->
@@ -53,9 +53,11 @@
 
     <!-- ============ TAB LATIHAN ============ -->
     <section id="view-workout" class="view">
-      <!-- Header dinamis: "Latihan Hari Ini – [Nama Hari]" -->
-      <h2 id="workout-heading" class="page-heading"></h2>
-      <div id="workout-cards"></div>
+      <div class="workout-header">
+        <h2 id="workout-heading" class="page-heading">Jadwal Latihan Mingguan</h2>
+        <div id="day-pills" class="day-pills"></div>
+      </div>
+      <div id="workout-cards" class="week-list"></div>
     </section>
 
     <!-- ============ TAB MAKAN ============ -->
@@ -80,6 +82,6 @@
     </button>
   </nav>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=6"></script>
 </body>
 </html>

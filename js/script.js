@@ -77,13 +77,11 @@ function gifPath(ex) {
 }
 
 // Bangun blok GIF: autoplay + loop bawaan format .gif, tanpa suara.
-// Jika berkas tidak ada/gagal -> tampilkan placeholder "GIF akan ditambahkan".
 function buildGifHtml(ex) {
   const src = gifPath(ex);
-  const placeholder = `<div class="gif-placeholder">🎬 GIF akan ditambahkan</div>`;
   return `<div class="gif-wrap">
       <img src="${src}" alt="Gerakan ${ex.name}" loading="lazy"
-           onerror="this.parentNode.innerHTML='${placeholder.replace(/'/g, "\\'")}'">
+           onerror="this.style.display='none'">
     </div>`;
 }
 
@@ -103,32 +101,114 @@ function renderToday() {
       <div class="muscles">${day.muscles}</div>
       <div class="meta">${day.exercises.length} gerakan hari ini</div>
       <button class="go-workout" id="go-workout">Lihat latihan lengkap →</button>`;
-    document.getElementById("go-workout").addEventListener("click", () => switchTab("workout"));
+    document.getElementById("go-workout").addEventListener("click", () => {
+      activeDayFilter = getTodayKey();
+      switchTab("workout");
+      renderWorkout();
+    });
   }
 
   renderTimeline(document.getElementById("today-meals"));
   renderProteinTotal(document.getElementById("today-protein-total"));
 }
 
-/* ---------- 5b. Render: Latihan (hari ini) ---------- */
+/* ---------- 5b. Render: Latihan (semua hari) ---------- */
+let activeDayFilter = "ALL";
+
+const WEEK_DAYS = [
+  { key: "Monday", id: "Senin" },
+  { key: "Tuesday", id: "Selasa" },
+  { key: "Wednesday", id: "Rabu" },
+  { key: "Thursday", id: "Kamis" },
+  { key: "Friday", id: "Jumat" },
+  { key: "Saturday", id: "Sabtu" },
+  { key: "Sunday", id: "Minggu" }
+];
+
 function renderWorkout() {
-  const day = workouts[getTodayKey()];
   const heading = document.getElementById("workout-heading");
   const wrap = document.getElementById("workout-cards");
+  const pillsWrap = document.getElementById("day-pills");
+  const todayKey = getTodayKey();
 
-  heading.textContent = `Latihan Hari Ini – ${getTodayNameID()}`;
-  wrap.innerHTML = "";
+  heading.textContent = "Jadwal Latihan Mingguan";
 
-  if (day.rest) {
-    wrap.innerHTML = `<div class="summary-card rest">
-        <div class="focus">Hari Istirahat 😴</div>
-        <div class="meta">Tidak ada latihan terjadwal. Fokus pemulihan.</div>
-      </div>`;
-    return;
+  // Render filter pills
+  if (pillsWrap) {
+    pillsWrap.innerHTML = "";
+
+    const allBtn = document.createElement("button");
+    allBtn.className = `day-pill ${activeDayFilter === "ALL" ? "active" : ""}`;
+    allBtn.textContent = "Semua Hari";
+    allBtn.addEventListener("click", () => {
+      activeDayFilter = "ALL";
+      renderWorkout();
+    });
+    pillsWrap.appendChild(allBtn);
+
+    WEEK_DAYS.forEach((d) => {
+      const isToday = d.key === todayKey;
+      const btn = document.createElement("button");
+      let cls = `day-pill ${activeDayFilter === d.key ? "active" : ""}`;
+      if (isToday) cls += " is-today-pill";
+      btn.className = cls;
+      btn.textContent = isToday ? `${d.id} ⭐` : d.id;
+      btn.addEventListener("click", () => {
+        activeDayFilter = d.key;
+        renderWorkout();
+      });
+      pillsWrap.appendChild(btn);
+    });
   }
 
+  wrap.innerHTML = "";
   const doneState = loadDoneState();
-  day.exercises.forEach((ex, i) => wrap.appendChild(buildExerciseCard(ex, i, doneState)));
+
+  WEEK_DAYS.forEach((d) => {
+    if (activeDayFilter !== "ALL" && activeDayFilter !== d.key) return;
+
+    const dayData = workouts[d.key];
+    if (!dayData) return;
+
+    const isToday = d.key === todayKey;
+    const isRest = !!dayData.rest;
+
+    const block = document.createElement("div");
+    block.className = `day-block ${isToday ? "is-today" : ""} ${isRest ? "rest" : ""}`;
+    if (isToday || activeDayFilter === d.key) {
+      block.classList.add("open");
+    }
+
+    const todayBadge = isToday ? `<span class="today-tag">Hari Ini</span>` : "";
+    const metaText = isRest ? "Rest & Recovery" : `${dayData.focus} · ${dayData.exercises.length} gerakan`;
+
+    block.innerHTML = `
+      <button class="day-head">
+        <div class="day-name">
+          <span>${d.id}${todayBadge}</span>
+          <small>${metaText}</small>
+        </div>
+        <span class="chev">▼</span>
+      </button>
+      <div class="day-body"></div>
+    `;
+
+    const headBtn = block.querySelector(".day-head");
+    headBtn.addEventListener("click", () => {
+      block.classList.toggle("open");
+    });
+
+    const bodyDiv = block.querySelector(".day-body");
+    if (isRest) {
+      bodyDiv.innerHTML = `<div class="rest-note">Hari Istirahat 😴 — Pulihkan tenaga, cukupi hidrasi & makan.</div>`;
+    } else {
+      dayData.exercises.forEach((ex, i) => {
+        bodyDiv.appendChild(buildExerciseCard(ex, i, doneState));
+      });
+    }
+
+    wrap.appendChild(block);
+  });
 }
 
 // Bangun satu kartu gerakan dengan tombol "Selesai".
@@ -256,7 +336,9 @@ function initNav() {
 function registerSW() {
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("service-worker.js").catch((err) =>
+      navigator.serviceWorker.register("service-worker.js").then((reg) => {
+        reg.update();
+      }).catch((err) =>
         console.warn("Registrasi SW gagal:", err)
       );
     });

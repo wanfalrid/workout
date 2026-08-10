@@ -8,15 +8,17 @@
    Naikkan versi CACHE_NAME tiap kali file di-cache berubah.
    ============================================================ */
 
-const CACHE_NAME = "gym-companion-v2";
-const GIF_CACHE = "gym-gifs-v2";
+const CACHE_NAME = "gym-companion-v6";
+const GIF_CACHE = "gym-gifs-v6";
 
 // App shell — semua yang dibutuhkan agar bisa jalan offline.
 const APP_SHELL = [
   "index.html",
   "manifest.json",
   "css/styles.css",
+  "css/styles.css?v=6",
   "js/script.js",
+  "js/script.js?v=6",
   "data/workouts.json",
   "data/meals.json",
   "assets/icons/icon-192.png",
@@ -61,7 +63,6 @@ self.addEventListener("install", (event) => {
 
       const gifCache = await caches.open(GIF_CACHE);
       const gifs = await gifUrlsFromWorkouts();
-      // allSettled: GIF yang belum ada (404) diabaikan tanpa menggagalkan install.
       await Promise.allSettled(gifs.map((url) => gifCache.add(url)));
     })()
   );
@@ -91,35 +92,33 @@ self.addEventListener("fetch", (event) => {
   const isGif = url.pathname.endsWith(".gif");
 
   if (isGif) {
-    // GIF: cache-first, lalu network, lalu simpan untuk offline berikutnya.
+    // GIF: cache-first (jika ok), lalu network, lalu simpan untuk offline berikutnya.
     event.respondWith(
       caches.open(GIF_CACHE).then(async (cache) => {
         const cached = await cache.match(req);
-        if (cached) return cached;
+        if (cached && cached.ok) return cached;
         try {
           const res = await fetch(req);
           if (res && res.status === 200) cache.put(req, res.clone());
           return res;
         } catch (e) {
-          return cached || Response.error();
+          return (cached && cached.ok) ? cached : Response.error();
         }
       })
     );
     return;
   }
 
-  // Shell & lainnya: cache-first, fallback network, refresh cache di belakang.
+  // Shell & lainnya: network-first, fallback ke cache jika offline
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const network = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200 && url.origin === self.location.origin) {
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, res.clone()));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network;
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.status === 200 && url.origin === self.location.origin) {
+          const resClone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, resClone));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req))
   );
 });

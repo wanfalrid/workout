@@ -1,9 +1,8 @@
-﻿# GIF Latihan (LOKAL)
+# GIF Latihan (LOKAL)
 
 Taruh berkas .gif di folder ini. Nama berkas HARUS sama persis
 dengan daftar di bawah (diturunkan otomatis dari nama gerakan di
-workouts.json). Jika berkas belum ada, aplikasi menampilkan
-placeholder "GIF akan ditambahkan".
+workouts.json).
 
 - barbell-bench-press.gif   (Barbell Bench Press)
 - incline-dumbbell-press.gif   (Incline Dumbbell Press)
