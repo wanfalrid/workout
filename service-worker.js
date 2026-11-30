@@ -5,20 +5,22 @@
      diturunkan dari nama gerakan, sama persis dengan logika di
      script.js -> gifPath/slugify).
    - Runtime cache untuk GIF apa pun yang belum tercakup.
-   Naikkan versi CACHE_NAME tiap kali file di-cache berubah.
+   File app shell selalu diambil network-first dengan revalidasi
+   (cache: "no-cache"), jadi perubahan HTML/CSS/JS/JSON langsung
+   terlihat saat online tanpa perlu menaikkan versi manual.
+   Naikkan VERSION hanya jika ingin membersihkan cache lama.
    ============================================================ */
 
-const CACHE_NAME = "gym-companion-v6";
-const GIF_CACHE = "gym-gifs-v6";
+const VERSION = "v7";
+const CACHE_NAME = `gym-companion-${VERSION}`;
+const GIF_CACHE = `gym-gifs-${VERSION}`;
 
 // App shell — semua yang dibutuhkan agar bisa jalan offline.
 const APP_SHELL = [
   "index.html",
   "manifest.json",
   "css/styles.css",
-  "css/styles.css?v=6",
   "js/script.js",
-  "js/script.js?v=6",
   "data/workouts.json",
   "data/meals.json",
   "assets/icons/icon-192.png",
@@ -109,16 +111,18 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Shell & lainnya: network-first, fallback ke cache jika offline
+  // Shell & lainnya: network-first (selalu revalidasi ke server),
+  // fallback ke cache jika offline
+  const sameOrigin = url.origin === self.location.origin;
   event.respondWith(
-    fetch(req)
+    fetch(req, sameOrigin ? { cache: "no-cache" } : undefined)
       .then((res) => {
-        if (res && res.status === 200 && url.origin === self.location.origin) {
+        if (res && res.status === 200 && sameOrigin) {
           const resClone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, resClone));
         }
         return res;
       })
-      .catch(() => caches.match(req))
+      .catch(() => caches.match(req, { ignoreSearch: true }))
   );
 });

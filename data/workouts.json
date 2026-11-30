@@ -87,7 +87,7 @@
       {
         "name": "Rear Delt Machine",
         "gif": "/assets/gifs/rear-delt-machine.gif",
-        "sets": "3 × 12–15",
+        "sets": "4 × 12–15",
         "restTime": "60s",
         "tempo": "2–1–2",
         "cue": "Fokus bahu belakang, jangan pakai momentum"
@@ -104,7 +104,7 @@
   },
   "Wednesday": {
     "focus": "Legs",
-    "muscles": "Paha Depan · Paha Belakang · Betis",
+    "muscles": "Paha Depan · Paha Belakang · Betis · Perut",
     "rest": false,
     "exercises": [
       {
@@ -146,6 +146,14 @@
         "restTime": "60s",
         "tempo": "2–1–2",
         "cue": "Full stretch dan tahan di atas"
+      },
+      {
+        "name": "Cable Crunch",
+        "gif": "/assets/gifs/cable-crunch.gif",
+        "sets": "3 × 10–15",
+        "restTime": "60s",
+        "tempo": "2–1–2",
+        "cue": "Gulung tulang belakang, tarik pakai perut bukan tangan"
       }
     ]
   },
@@ -157,7 +165,7 @@
   },
   "Friday": {
     "focus": "Upper",
-    "muscles": "Dada · Punggung",
+    "muscles": "Dada · Punggung · Bahu · Lengan",
     "rest": false,
     "exercises": [
       {
@@ -193,12 +201,28 @@
         "cue": "Remas punggung tengah"
       },
       {
-        "name": "Pec Fly Machine",
-        "gif": "/assets/gifs/pec-fly-machine.gif",
+        "name": "Lateral Raise Machine",
+        "gif": "/assets/gifs/lateral-raise-machine.gif",
+        "sets": "3 × 12–15",
+        "restTime": "60s",
+        "tempo": "2–0–2",
+        "cue": "Angkat siku, jangan mengayun"
+      },
+      {
+        "name": "Cambered Bar Curl",
+        "gif": "/assets/gifs/cambered-bar-curl.gif",
         "sets": "3 × 10–12",
-        "restTime": "75s",
-        "tempo": "2–1–2",
-        "cue": "Kontraksi dada maksimal"
+        "restTime": "60s",
+        "tempo": "2–0–2",
+        "cue": "Siku diam, kontraksi penuh di atas"
+      },
+      {
+        "name": "Triceps Pushdown (Cable)",
+        "gif": "/assets/gifs/triceps-pushdown.gif",
+        "sets": "3 × 10–12",
+        "restTime": "60s",
+        "tempo": "2–0–1",
+        "cue": "Siku menempel badan, luruskan penuh"
       }
     ]
   },

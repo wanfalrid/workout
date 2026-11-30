@@ -257,6 +257,41 @@ body {
 }
 .ex-cue::before { content: "💡 "; }
 
+/* Log beban & repetisi per set */
+.set-log {
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--surface-2);
+  border-radius: 12px;
+}
+.last-log {
+  font-size: 14px;
+  color: var(--accent-2);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.last-log.muted { color: var(--text-dim); font-weight: 400; }
+.set-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+.set-no { font-size: 14px; color: var(--text-dim); font-weight: 600; }
+.set-row input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 17px; /* >=16px mencegah auto-zoom di iOS */
+  text-align: center;
+}
+.set-row input:focus { outline: none; border-color: var(--accent); }
+
 /* Tombol "Selesai" per gerakan */
 .done-btn {
   display: block;

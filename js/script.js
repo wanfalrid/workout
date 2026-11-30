@@ -200,10 +200,10 @@ function renderWorkout() {
 
     const bodyDiv = block.querySelector(".day-body");
     if (isRest) {
-      bodyDiv.innerHTML = `<div class="rest-note">Hari Istirahat 😴 — Pulihkan tenaga, cukupi hidrasi & makan.</div>`;
+      bodyDiv.innerHTML = `<div class="rest-note">Hari Istirahat 😴 Pulihkan tenaga, cukupi hidrasi & makan.</div>`;
     } else {
       dayData.exercises.forEach((ex, i) => {
-        bodyDiv.appendChild(buildExerciseCard(ex, i, doneState));
+        bodyDiv.appendChild(buildExerciseCard(ex, i, doneState, d.key));
       });
     }
 
@@ -211,11 +211,18 @@ function renderWorkout() {
   });
 }
 
-// Bangun satu kartu gerakan dengan tombol "Selesai".
-function buildExerciseCard(ex, index, doneState) {
+// Kunci unik per gerakan per hari, mis. "Friday-0".
+// (Sebelumnya pakai nama gerakan, sehingga Chest Press Senin & Jumat ikut tercentang bersamaan.)
+function exKey(dayKey, index) {
+  return `${dayKey}-${index}`;
+}
+
+// Bangun satu kartu gerakan dengan log set + tombol "Selesai".
+function buildExerciseCard(ex, index, doneState, dayKey) {
+  const key = exKey(dayKey, index);
   const el = document.createElement("div");
   el.className = "exercise";
-  const isDone = !!doneState[ex.name];
+  const isDone = !!doneState[key];
   if (isDone) el.classList.add("done");
 
   // Catatan teknik (cue) ditampilkan hanya jika ada
@@ -230,20 +237,108 @@ function buildExerciseCard(ex, index, doneState) {
       <div class="stat"><b>${ex.tempo}</b><span>Tempo</span></div>
     </div>
     ${cueHtml}
-    <button class="done-btn" data-name="${ex.name}">${isDone ? "✓ Selesai" : "Selesai"}</button>`;
+    ${buildLogHtml(ex, key)}
+    <button class="done-btn">${isDone ? "✓ Selesai" : "Selesai"}</button>`;
+
+  // Simpan log tiap kali input berubah
+  el.querySelectorAll(".set-row input").forEach((input) => {
+    input.addEventListener("input", () => saveSetLog(el, ex, key));
+  });
 
   // Toggle status selesai
   const btn = el.querySelector(".done-btn");
   btn.addEventListener("click", () => {
     const state = loadDoneState();
-    const now = !state[ex.name];
-    state[ex.name] = now;
+    const now = !state[key];
+    state[key] = now;
     saveDoneState(state);
     el.classList.toggle("done", now);
     btn.textContent = now ? "✓ Selesai" : "Selesai";
+    if (dayKey === getTodayKey()) syncWorkoutChecklist();
   });
 
   return el;
+}
+
+/* ---------- 5b-2. Log beban & repetisi (progressive overload) ---------- */
+// Ambil jumlah set dari teks, mis. "3 × 8–12" -> 3
+function parseSetCount(setsText) {
+  const n = parseInt(String(setsText), 10);
+  return Number.isFinite(n) && n > 0 ? n : 3;
+}
+
+function loadLog(dateKey) {
+  try {
+    return JSON.parse(localStorage.getItem(`log-${dateKey}`) || "{}");
+  } catch (e) {
+    return {};
+  }
+}
+
+// Cari log terakhir (sebelum hari ini) untuk gerakan dengan nama yang sama
+function findLastLog(name) {
+  const today = getDateKey();
+  const keys = Object.keys(localStorage)
+    .filter((k) => k.startsWith("log-") && k.slice(4) < today)
+    .sort()
+    .reverse();
+  for (const k of keys) {
+    const log = loadLog(k.slice(4));
+    const entry = Object.values(log).find(
+      (e) => e && e.name === name && e.sets && e.sets.some((s) => s.kg || s.reps)
+    );
+    if (entry) return { date: k.slice(4), sets: entry.sets };
+  }
+  return null;
+}
+
+function formatLastLog(last) {
+  const sets = last.sets
+    .filter((s) => s.kg || s.reps)
+    .map((s) => `${s.kg || 0}kg×${s.reps || 0}`)
+    .join(", ");
+  const [y, m, d] = last.date.split("-").map(Number);
+  const tgl = new Date(y, m - 1, d).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+  return `Terakhir (${tgl}): ${sets}`;
+}
+
+function buildLogHtml(ex, key) {
+  const count = parseSetCount(ex.sets);
+  const saved = (loadLog(getDateKey())[key] || {}).sets || [];
+  const last = findLastLog(ex.name);
+  const isTimed = /detik/i.test(ex.sets);
+
+  let rows = "";
+  for (let i = 0; i < count; i++) {
+    const s = saved[i] || {};
+    rows += `
+      <div class="set-row">
+        <span class="set-no">Set ${i + 1}</span>
+        <input type="number" inputmode="decimal" min="0" step="0.5" placeholder="kg"
+               data-field="kg" data-set="${i}" value="${s.kg ?? ""}">
+        <input type="number" inputmode="numeric" min="0" step="1" placeholder="${isTimed ? "detik" : "reps"}"
+               data-field="reps" data-set="${i}" value="${s.reps ?? ""}">
+      </div>`;
+  }
+
+  const lastHtml = last
+    ? `<div class="last-log">${formatLastLog(last)}</div>`
+    : `<div class="last-log muted">Belum ada catatan sebelumnya</div>`;
+
+  return `<div class="set-log">${lastHtml}${rows}</div>`;
+}
+
+function saveSetLog(el, ex, key) {
+  const dateKey = getDateKey();
+  const log = loadLog(dateKey);
+  const sets = [];
+  el.querySelectorAll(".set-row").forEach((row) => {
+    const kg = row.querySelector('[data-field="kg"]').value;
+    const reps = row.querySelector('[data-field="reps"]').value;
+    sets.push({ kg: kg === "" ? null : Number(kg), reps: reps === "" ? null : Number(reps) });
+  });
+  log[key] = { name: ex.name, sets };
+  localStorage.setItem(`log-${dateKey}`, JSON.stringify(log));
 }
 
 /* ---------- 5c. Render: Makan ---------- */
@@ -292,11 +387,17 @@ const CHK_IDS = ["chk-workout", "chk-protein", "chk-creatine"];
 
 // -- Checklist 3 item --
 function loadChecklist() {
-  const saved = JSON.parse(localStorage.getItem(`checklist-${getDateKey()}`) || "{}");
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(`checklist-${getDateKey()}`) || "{}");
+  } catch (e) {}
   CHK_IDS.forEach((id) => {
-    const box = document.getElementById(id);
-    box.checked = !!saved[id];
-    box.addEventListener("change", saveChecklist);
+    document.getElementById(id).checked = !!saved[id];
+  });
+}
+function initChecklist() {
+  CHK_IDS.forEach((id) => {
+    document.getElementById(id).addEventListener("change", saveChecklist);
   });
 }
 function saveChecklist() {
@@ -307,10 +408,24 @@ function saveChecklist() {
 
 // -- Status "Selesai" per gerakan (reset otomatis tiap hari via tanggal) --
 function loadDoneState() {
-  return JSON.parse(localStorage.getItem(`done-${getDateKey()}`) || "{}");
+  try {
+    return JSON.parse(localStorage.getItem(`done-${getDateKey()}`) || "{}");
+  } catch (e) {
+    return {};
+  }
 }
 function saveDoneState(state) {
   localStorage.setItem(`done-${getDateKey()}`, JSON.stringify(state));
+}
+
+// Centang "Latihan selesai" otomatis jika semua gerakan hari ini sudah ditandai.
+function syncWorkoutChecklist() {
+  const day = workouts[getTodayKey()];
+  if (!day || day.rest || !day.exercises.length) return;
+  const state = loadDoneState();
+  const allDone = day.exercises.every((_, i) => state[exKey(getTodayKey(), i)]);
+  document.getElementById("chk-workout").checked = allDone;
+  saveChecklist();
 }
 
 /* ---------- 7. Navigasi tab ---------- */
@@ -346,14 +461,37 @@ function registerSW() {
 }
 
 /* ---------- 9. Init ---------- */
+// Render ulang semua tampilan yang bergantung pada tanggal
+function renderAll() {
+  document.getElementById("header-date").textContent = formatHeaderDate();
+  renderToday();
+  renderWorkout();
+  renderMeals();
+  loadChecklist();
+}
+
+// Jika aplikasi dibiarkan terbuka melewati tengah malam, ganti ke hari baru
+// saat aplikasi dibuka kembali (tab/PWA kembali terlihat).
+let renderedDateKey = null;
+function watchDayChange() {
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible" || !workouts) return;
+    if (getDateKey() !== renderedDateKey) {
+      renderedDateKey = getDateKey();
+      activeDayFilter = "ALL";
+      renderAll();
+    }
+  });
+}
+
 async function init() {
   document.getElementById("header-date").textContent = formatHeaderDate();
   try {
     await loadData();
-    renderToday();
-    renderWorkout();
-    renderMeals();
-    loadChecklist();
+    renderedDateKey = getDateKey();
+    initChecklist();
+    renderAll();
+    watchDayChange();
   } catch (err) {
     document.getElementById("content").innerHTML =
       `<p style="padding:20px;color:#ff9078">⚠️ Gagal memuat data. ${err}</p>`;
